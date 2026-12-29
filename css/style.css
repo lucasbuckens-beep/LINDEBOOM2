@@ -1,0 +1,297 @@
+/* =====================================================================
+   GEDEELD STIJLBESTAND: elke pagina gebruikt dit bestand.
+   Pas hier een kleur, lettertype of afstand aan en ze wijzigt overal.
+   De opmaak volgt de template van de opleiding, in onze eigen huisstijl.
+   ===================================================================== */
+@font-face{font-family:Livvic;font-weight:400;font-display:swap;src:url(../fonts/livvic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Livvic;font-weight:600;font-display:swap;src:url(../fonts/livvic-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Livvic;font-weight:700;font-display:swap;src:url(../fonts/livvic-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  color-scheme:light;
+
+  /* Kleuren */
+  --creme:#FCF8E3;      /* achtergrond */
+  --licht:#E7E6C6;      /* kaart */
+  --wit:#FFFFFF;        /* witte kaart */
+  --groen:#475223;      /* tekst en knoppen */
+  --diep:#363F19;       /* donkere vlakken */
+  --blad:#5B682A;       /* labels en nummers: donkere olijf, leesbaar als tekst */
+  --olijf:#9BA652;      /* lijnen en bolletjes, nooit tekst */
+  --amber:#FCE6A7;      /* accent */
+  --salie:#C5C8AD;      /* gestippelde randen */
+  --lijn:#D6D5B4;       /* dunne lijnen */
+  --leeg:#F8CFC2;       /* vlak achter tekst die nog ingevuld moet worden */
+  --fout:#8A2A16;
+
+  /* Lettertypes */
+  --letter:Livvic,"Trebuchet MS",Verdana,sans-serif;
+  --tekst:17px;
+  --tekst-klein:15px;
+  --tekst-label:13px;
+  --titel-1:clamp(29px,5vw,60px);
+  --titel-2:clamp(24px,2.6vw,32px);
+  --titel-3:18.5px;
+
+  /* Afstanden en vormen */
+  --breedte:1200px;
+  --rand:16px;
+  --sectie:40px;
+  --tussen:18px;
+  --kaart:22px;
+  --rond:16px;
+  --rond-klein:10px;
+}
+
+/* ---------- Basis (eerst voor smartphone) ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--creme);color:var(--groen);font:400 var(--tekst)/1.6 var(--letter);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--groen)}
+.binnen{max-width:var(--breedte);margin-inline:auto;padding:0 var(--rand)}
+:focus-visible{outline:3px solid var(--groen);outline-offset:3px;border-radius:4px}
+.kaart-donker :focus-visible,.strook :focus-visible{outline-color:var(--amber)}
+.skip{position:absolute;left:-999px;top:0;z-index:60;padding:12px 18px;background:var(--groen);color:var(--creme)}
+.skip:focus{left:8px;top:8px}
+
+/* ---------- Letters ---------- */
+h1,h2,h3,h4{font-weight:700;text-wrap:balance}
+h1{margin:0 0 12px;font-size:var(--titel-1);line-height:1.05;letter-spacing:-.5px}
+h2{margin:0 0 6px;font-size:var(--titel-2);line-height:1.2}
+h3{margin:0 0 8px;font-size:var(--titel-3);line-height:1.35}
+h4{margin:18px 0 6px;color:var(--blad);font-size:var(--tekst-label);letter-spacing:.6px;text-transform:uppercase}
+h4:first-child{margin-top:0}
+p{margin:0 0 10px;text-wrap:pretty}
+ul,ol{margin:0 0 10px;padding-left:20px}
+.accent{color:var(--blad)}
+.label{margin:0;color:var(--blad);font-size:var(--tekst-label);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.klein{font-size:var(--tekst-klein)}
+.grote-titel{margin:0;font-size:clamp(32px,6vw,64px);font-weight:700;line-height:1;letter-spacing:-.5px}
+/* Nog in te vullen: rood vlak. Vervang de hele <span class="invullen">...</span> door je tekst, dan verdwijnt het rood. */
+.invullen{padding:3px 8px;border-radius:6px;background:var(--leeg);color:var(--fout);font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.heel{white-space:nowrap}
+
+/* ---------- Kop en menu ---------- */
+.balk{margin:0;padding:6px var(--rand);background:var(--amber);text-align:center;font-size:var(--tekst-klein);font-weight:600}
+.kop{position:sticky;top:0;z-index:50;background:var(--creme);border-bottom:1px solid var(--lijn)}
+.kop .binnen{display:flex;align-items:center;gap:16px;padding-block:12px}
+.merk{display:flex;align-items:center;gap:12px;min-height:44px;margin-right:auto;font-weight:700;line-height:1.2;text-decoration:none}
+.merk img{width:36px;height:36px;padding:3px;border-radius:8px;background:var(--wit);object-fit:contain}
+.merk small{display:none;white-space:nowrap;font-size:14px;font-weight:400}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:4px;max-height:calc(100vh - 68px);overflow:auto;padding:12px var(--rand) 20px;background:var(--creme);border-bottom:1px solid var(--lijn)}
+.menu.is-open{display:flex}
+.menu a,.menu button{min-height:44px;padding:9px 11px;border:0;border-radius:8px;background:none;color:var(--groen);font:700 16px/1.6 var(--letter);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.menu a:hover,.menu button:hover{background:var(--licht)}
+.menu a[aria-current=page]{background:var(--groen);color:var(--creme)}
+.menuknop{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:2px solid var(--groen);border-radius:8px;background:none;color:var(--groen);font:700 16px/1 var(--letter);cursor:pointer}
+.streepjes{width:20px;height:14px;border-block:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+
+/* ---------- Bovenaan elke pagina ---------- */
+.hero{padding:32px 0 16px}
+.hero-raster{display:grid;gap:24px;align-items:start}
+.hero-logo{width:96px;height:96px;margin-bottom:18px;padding:10px;border-radius:var(--rond);background:var(--wit);object-fit:contain}
+.hero-tekst{max-width:60ch}
+/* Een foto (.foto) ligt boven op de tekening en verdwijnt als het bestand ontbreekt */
+.beeld{position:relative;margin:0;aspect-ratio:5/3;border-radius:var(--rond-klein);overflow:hidden}
+.beeld>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.beeld>.foto{object-position:center}
+.beeld+.label{margin-top:18px}
+
+/* ---------- Secties ---------- */
+.sectie{padding:var(--sectie) 0;border-top:1px solid var(--lijn)}
+.sectie-kop{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.sectie-kop .intro{max-width:760px;margin:6px 0 0}
+
+/* ---------- Kaarten en rasters ---------- */
+.kaart{padding:var(--kaart);border-radius:var(--rond);background:var(--licht)}
+.kaart>:last-child{margin-bottom:0}
+.kaart-wit{background:var(--wit)}
+.kaart-donker{background:var(--diep);color:var(--creme)}
+.kaart-donker .label,.kaart-donker h4{color:var(--amber)}
+.raster-2,.raster-3{display:grid;gap:var(--tussen)}
+.raster-2>*,.raster-3>*,.hero-raster>*{min-width:0}
+.nummerkaart{display:flex;flex-direction:column;gap:4px}
+.nummerkaart .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.nummerkaart .nr{color:var(--blad);font-size:30px;font-weight:700;line-height:1}
+.nummerkaart .knoppen{margin-top:auto;padding-top:10px}
+
+/* ---------- Badges ---------- */
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.hero .badges{margin-top:14px}
+.badge{display:inline-block;padding:4px 10px;border:1px solid transparent;border-radius:6px;font-size:var(--tekst-label);font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.badge-groen{background:var(--groen);color:var(--creme)}
+.badge-amber{background:var(--amber);color:var(--diep)}
+.badge-wit{border-color:var(--lijn);background:var(--wit)}
+
+/* ---------- Knoppen ---------- */
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.knop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--groen);border-radius:8px;background:var(--groen);color:var(--creme);font:700 16px/1.3 var(--letter);text-decoration:none;cursor:pointer}
+.knop::before{content:"\2197";font-weight:400}
+.knop:hover{border-color:var(--diep);background:var(--diep)}
+.knop-open{background:transparent;color:var(--groen)}
+.knop-open:hover{border-color:var(--groen);background:var(--wit)}
+.kaart-donker .knop{border-color:var(--amber);background:var(--amber);color:var(--diep)}
+
+/* ---------- Strook met een korte boodschap ---------- */
+.strook{margin-top:18px;padding:12px 16px;border-radius:var(--rond-klein);background:var(--diep);color:var(--creme);font-size:var(--tekst-klein)}
+.strook a{color:inherit}
+.strook-amber{background:var(--amber);color:var(--diep)}
+
+/* ---------- Tijdslijn ---------- */
+.tijdslijn{margin:10px 0 0;padding:0;list-style:none}
+.tijdslijn li{position:relative;margin-left:6px;padding:0 0 14px 26px;border-left:2px solid var(--salie)}
+.tijdslijn li:last-child{padding-bottom:0;border-left-color:transparent}
+.tijdslijn li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--blad);box-shadow:0 0 0 3px var(--licht)}
+.tijdslijn strong{display:block;font-size:17px}
+.tijdslijn span{display:block;font-size:var(--tekst-klein);line-height:1.45}
+
+/* ---------- Tegels met snelle links ---------- */
+.tegels{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tegel{display:flex;align-items:center;gap:10px;width:100%;height:100%;padding:10px 12px;border:0;border-radius:var(--rond-klein);background:var(--wit);color:var(--groen);font:400 16px/1.4 var(--letter);text-align:left;text-decoration:none;cursor:pointer}
+.tegel:hover{outline:2px solid var(--blad)}
+.tegel .nr{min-width:28px;color:var(--blad);font-size:20px;font-weight:700}
+.tegel small{display:block;font-size:var(--tekst-label);letter-spacing:.5px;text-transform:uppercase}
+
+/* ---------- Stapkaart ---------- */
+.stap{margin-bottom:22px;border-radius:var(--rond);background:var(--wit);overflow:hidden}
+.stap:last-child{margin-bottom:0}
+.stap-kop{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:18px 22px;border-bottom:3px solid var(--olijf)}
+.stap-kop .nr{color:var(--blad);font-size:34px;font-weight:700;line-height:1}
+.stap-kop h3{margin:0;font-size:21px}
+.stap-kop .sub{font-size:var(--tekst-klein);line-height:1.4}
+.stap-kop .badges{grid-column:1/-1}
+.stap-inhoud{padding:var(--kaart)}
+.stap-inhoud .kaart{background:var(--creme)}
+.beeldvak{position:relative;min-height:204px;margin:0;border:2px dashed var(--salie);border-radius:var(--rond-klein);overflow:hidden}
+.beeldvak img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.beeldvak-licht{background:#E7E6C6}
+.beeldvak-salie{background:#C5C8AD}
+.beeldvak-amber{background:#FCE6A7}
+
+/* ---------- Veelgestelde vragen ---------- */
+details{border-radius:var(--rond-klein);background:var(--wit)}
+details+details{margin-top:10px}
+summary{position:relative;padding:14px 46px 14px 16px;list-style:none;cursor:pointer;font-weight:700;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border:solid var(--blad);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg)}
+details[open] summary::after{transform:translateY(-25%) rotate(225deg)}
+details p{padding:0 16px 16px;margin:0}
+
+/* ---------- Contact en formulier ---------- */
+.contact{display:grid;gap:var(--tussen);align-items:start}
+.contact>*{min-width:0}
+.formulier{display:grid;gap:16px}
+.formulier>*{min-width:0}
+.veld{display:grid;gap:5px;align-content:start}
+.veld p{margin:0}
+label{font-weight:700}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--blad);border-radius:8px;background:var(--creme);color:var(--diep);font:inherit}
+textarea{min-height:140px;resize:vertical}
+[aria-invalid=true]{border-color:var(--fout);box-shadow:0 0 0 1px var(--fout)}
+.mis{color:var(--fout);font-weight:600}
+.mis:empty,.klaar:empty,.melding:empty{display:none}
+.formulier .knoppen{gap:14px;margin-top:0}
+.formulier .knoppen p{margin:0}
+.formulier .strook{margin:0}
+.plan{position:relative;margin:0 0 18px;border-radius:var(--rond-klein);overflow:hidden}
+.plan img{width:100%}
+.plan .badge{position:absolute;left:10px;bottom:10px}
+address{font-style:normal;overflow-wrap:anywhere}
+
+/* ---------- Oproep met tak ---------- */
+.oproep{position:relative;overflow:hidden}
+.oproep-tak{display:none}
+
+/* ---------- Lokaalzoeker ---------- */
+[hidden]{display:none!important}
+.lz-tabs{display:flex;gap:8px;margin-bottom:24px}
+.lz-tabs button{flex:1;max-width:240px;min-height:46px;padding:8px 12px;border:2px solid var(--groen);border-radius:8px;background:none;color:var(--groen);font:700 16px/1.3 var(--letter);cursor:pointer}
+.lz-tabs button[aria-pressed=true]{background:var(--groen);color:var(--creme)}
+.lz-zoek,.lz-deur{display:grid;gap:24px;align-items:start}
+.lz-zoek>*,.lz-deur>*{min-width:0}
+.lz-rij{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.lz-breed{grid-column:1/-1}
+.lz-veld{display:grid;gap:5px;align-content:end;min-width:0}
+.lz-kies{max-width:320px;margin-bottom:20px}
+.lz-fout{margin:12px 0 0;color:var(--fout);font-weight:600}
+.lz-fout:empty{display:none}
+.lz-form .knop{justify-content:center;width:100%;margin-top:18px}
+.lz-resultaat:focus{outline:none}
+.lz-beste{padding:var(--kaart);border-radius:var(--rond);background:var(--amber)}
+.lz-beste h3{margin:4px 0;font-size:34px;line-height:1.1}
+.lz-lijst{margin:14px 0 0;padding:0;list-style:none}
+.lz-lijst li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--lijn)}
+.lz-lijst strong,.lz-lijst span{display:block}
+.lz-lijst strong{font-size:var(--titel-3)}
+.lz-tekstknop{min-height:44px;padding:0 4px;border:0;background:none;color:var(--groen);font:700 16px/1.4 var(--letter);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lz-blok{display:block}
+.lz-geen{padding:var(--kaart);border-radius:var(--rond);background:var(--licht)}
+.lz-geen h3{margin-top:14px}
+.lz-bericht{display:grid;gap:10px;justify-items:start;margin-top:18px;padding:var(--kaart);border-radius:var(--rond);background:var(--licht)}
+.lz-resultaat details{margin-top:18px}
+.lz-resultaat details ul{margin:0;padding:0 16px 16px 36px}
+.lz-bordje{text-align:center}
+.lz-bordje .nr{margin:0;font-size:36px;font-weight:700;line-height:1.1}
+.lz-gleuf{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:16px 0;border:2px solid var(--groen);border-radius:8px;overflow:hidden;background:var(--creme);font-size:20px;font-weight:700}
+.lz-gleuf span{padding:10px 0}
+.lz-gleuf i{position:absolute;inset:0 50% 0 0;background:var(--groen);transition:transform .3s}
+.lz-gleuf.vrij i{transform:translateX(100%)}
+.lz-gleuf.dicht i{inset:0;opacity:.25}
+.lz-planning{margin:16px 0 0;padding:0;list-style:none}
+.lz-planning li{display:grid;grid-template-columns:112px 1fr;gap:8px;padding:10px 12px;border-top:1px solid var(--lijn)}
+.lz-planning li.vrij{background:var(--licht)}
+.lz-planning li.nu{box-shadow:inset 6px 0 0 var(--groen)}
+.lz-planning b{display:block}
+/* ---------- Vanaf 900 pixels: het volledige menu past op één lijn ---------- */
+@media(min-width:900px){
+  .menuknop{display:none}
+  .menu{display:flex;position:static;flex-direction:row;overflow:visible;padding:0;border:0}
+  .lz-zoek{grid-template-columns:380px 1fr;gap:40px}
+  .lz-deur{grid-template-columns:340px 1fr;gap:40px}
+}
+@media(prefers-reduced-motion:reduce){.lz-gleuf i{transition:none}}
+
+/* ---------- Voettekst en melding ---------- */
+.voet{padding:28px 0 40px;border-top:1px solid var(--lijn);font-size:var(--tekst-klein)}
+.voet .binnen{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.voet nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.voet nav a{padding:4px 0}
+.voet p{flex-basis:100%;margin:0}
+.melding{position:fixed;left:50%;bottom:24px;z-index:70;width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;transform:translateX(-50%);border-radius:var(--rond-klein);background:var(--diep);color:var(--creme);font-weight:600}
+
+/* ---------- Vanaf 360 pixels ---------- */
+@media(min-width:360px){.merk small{display:block}}
+
+/* ---------- Vanaf 620 pixels ---------- */
+@media(min-width:620px){
+  .formulier{grid-template-columns:1fr 1fr}
+  .breed{grid-column:1/-1}
+  .tegels{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ---------- Vanaf 761 pixels: tablet ---------- */
+@media(min-width:761px){
+  :root{--rand:24px}
+  .hero{padding:56px 0 24px}
+  .hero-raster{grid-template-columns:1.25fr .75fr}
+  .raster-2,.raster-3{grid-template-columns:repeat(2,1fr)}
+  .contact{grid-template-columns:1.25fr .75fr}
+  .stap-kop{grid-template-columns:auto 1fr auto}
+  .stap-kop .nr{font-size:42px}
+  .stap-kop .badges{grid-column:auto}
+  .oproep{padding-right:200px}
+  .oproep-tak{display:block;position:absolute;right:30px;bottom:0;height:88%;width:auto}
+}
+
+/* ---------- Vanaf 1001 pixels ---------- */
+@media(min-width:1001px){
+  .raster-3{grid-template-columns:repeat(3,1fr)}
+  .tegels{grid-template-columns:repeat(4,1fr)}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  .kop,.menu,.melding{display:none}
+  .stap,.kaart{break-inside:avoid}
+}
